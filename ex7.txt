@@ -1,0 +1,43 @@
+-module(ex7).
+-export([main/1]).
+
+%% a) 
+convert(Amount, inch) -> {cm, Amount * 2.54};
+convert(Amount, cm)   -> {inch, Amount / 2.54}.
+
+%% b)
+maxitem([])      -> 0;
+maxitem([H | T]) -> maxitem(T, H).
+
+maxitem([], Max) -> Max;
+maxitem([H | T], Max) when H > Max -> maxitem(T, H);
+maxitem([_ | T], Max) -> maxitem(T, Max).
+
+%% c)
+maxitem_trace([])      -> 0;
+maxitem_trace([H | T]) -> maxitem_trace(T, H).
+
+maxitem_trace([], Max) ->
+    io:format("Liste leer, Ergebnis: ~p~n", [Max]),
+    Max;
+maxitem_trace([H | T], Max) when H > Max ->
+    io:format("Liste: ~p, Max: ~p, ~p > ~p -> neues Maximum ~p~n",
+              [[H | T], Max, H, Max, H]),
+    maxitem_trace(T, H);
+maxitem_trace([H | T], Max) ->
+    io:format("Liste: ~p, Max: ~p, ~p =< ~p -> Maximum bleibt~n",
+              [[H | T], Max, H, Max]),
+    maxitem_trace(T, Max).
+
+%% d) 
+diff(F, X, H) -> (F(X + H) - F(X - H)) / (2 * H).
+
+%% https://onecompiler.com/erlang Einstiegspunkt
+main(_) ->
+    io:format("a) ~p~n", [convert(10, inch)]),
+    io:format("a) ~p~n", [convert(100, cm)]),
+    io:format("b) ~p ~p ~p~n", [maxitem([]), maxitem([-2, -3]), maxitem([1, 2, 3, 1])]),
+    io:format("c) Trace:~n"),
+    maxitem_trace([1, 2, 3, 1]),
+    F = fun(X) -> 2 * X * X * X - 12 * X + 3 end,
+    io:format("d) f'(3) = ~p~n", [diff(F, 3, 1.0e-10)]).
