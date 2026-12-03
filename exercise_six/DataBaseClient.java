@@ -19,7 +19,7 @@ public class DataBaseClient {
     public static void main(String[] args) throws Exception {
         DataBase db = readStubFromFile("database.stub");
 
-        // 2b: Tabelle aus Übung 4 eintragen (Platzhalter!)
+        // 2b
         db.addRecord(4101, "Appen");
         db.addRecord(4102, "Ahrensburg");
         db.addRecord(4103, "Wedel");

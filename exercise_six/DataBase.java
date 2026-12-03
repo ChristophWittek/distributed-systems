@@ -9,6 +9,7 @@ public interface DataBase extends Remote {
     int getSize() throws RemoteException;
 
     // 3a
+    
     int getIndex(String record) throws RemoteException;
 
     // 3b
